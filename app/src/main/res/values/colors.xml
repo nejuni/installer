@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="gruv_bg0_h">#1D2021</color>
+    <color name="gruv_bg0">#282828</color>
+    <color name="gruv_bg1">#3C3836</color>
+    <color name="gruv_bg2">#504945</color>
+    <color name="gruv_fg">#EBDBB2</color>
+    <color name="gruv_fg4">#A89984</color>
+    <color name="gruv_gray">#928374</color>
+    <color name="gruv_yellow">#FABD2F</color>
+    <color name="gruv_green">#B8BB26</color>
+    <color name="gruv_aqua">#8EC07C</color>
+    <color name="ic_launcher_background">#282828</color>
+</resources>
