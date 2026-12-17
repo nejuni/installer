@@ -62,6 +62,8 @@ public final class MainActivity extends Activity {
 
     private void proceed() {
         if (started) return;
+        // Opened from the home screen (no APK): stay silent, just sort out permissions / show App info.
+        final boolean launcher = apk == null;
 
         if (!getPackageManager().canRequestPackageInstalls()) {
             if (askedUnknown) {
@@ -69,26 +71,32 @@ public final class MainActivity extends Activity {
                 return;
             }
             askedUnknown = true;
-            toast(getString(R.string.need_unknown));
+            if (!launcher) toast(getString(R.string.need_unknown));
             openSettings(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES);
             return;
         }
 
-        boolean needFiles = apk == null || "file".equals(apk.getScheme());
+        boolean needFiles = launcher || "file".equals(apk.getScheme());
         if (needFiles && !Environment.isExternalStorageManager()) {
             if (askedFiles) {
                 fail(getString(R.string.need_files));
                 return;
             }
             askedFiles = true;
-            toast(getString(R.string.need_files));
+            if (!launcher) toast(getString(R.string.need_files));
             openSettings(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION);
             return;
         }
 
-        if (apk == null) {
-            // Launched from the home screen: permissions are set up, nothing to install.
-            fail(getString(R.string.hint));
+        if (launcher) {
+            // Both permissions are granted: open the app's own App info page, no toast.
+            started = true;
+            try {
+                startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                        Uri.parse("package:" + getPackageName())));
+            } catch (Throwable ignored) {
+            }
+            finish();
             return;
         }
 
@@ -169,7 +177,7 @@ public final class MainActivity extends Activity {
     }
 
     private void fail(String msg) {
-        toast(msg);
+        if (apk != null) toast(msg);
         finish();
     }
 
