@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">installer</string>
+    <string name="need_unknown">Allow \"Install unknown apps\" for installer, then open the APK again</string>
+    <string name="need_files">Allow \"All files access\" for installer, then open the APK again</string>
+    <string name="hint">Open an .apk from your file manager (for example Enter on it in yazi) to install it</string>
+    <string name="preparing">Preparing %1$s…</string>
+    <string name="installed">Installed</string>
+    <string name="cancelled">Install cancelled</string>
+    <string name="failed">Install failed: %1$s</string>
+</resources>
