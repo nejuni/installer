@@ -30,9 +30,11 @@
             </intent-filter>
         </activity>
 
-        <!-- Install result from the package installer. -->
-        <receiver
-            android:name=".ResultReceiver"
-            android:exported="false" />
+        <!-- Serves the APK to the system package installer (not exported; access only through a URI grant). -->
+        <provider
+            android:name=".ApkProvider"
+            android:authorities="com.nejuni.installer.files"
+            android:exported="false"
+            android:grantUriPermissions="true" />
     </application>
 </manifest>
